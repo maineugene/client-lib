@@ -1,6 +1,6 @@
 package com.zhukovskiy.lib.impl;
 
-import com.zhukovskiy.lib.api.AbstractClient;
+import com.zhukovskiy.lib.client.AbstractClient;
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 import io.github.resilience4j.reactor.circuitbreaker.operator.CircuitBreakerOperator;
