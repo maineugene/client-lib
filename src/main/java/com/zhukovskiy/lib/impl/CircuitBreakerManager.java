@@ -1,3 +1,4 @@
+/*
 package com.zhukovskiy.lib.impl;
 
 import com.zhukovskiy.lib.client.AbstractClient;
@@ -16,17 +17,21 @@ public class CircuitBreakerManager {
         this.circuitBreakerRegistry = circuitBreakerRegistry;
     }
 
-    /**
+    */
+/**
      * reactive (WebClient / RSocket)
-     */
+     *//*
+
     public <T> Mono<T> decorateMono(AbstractClient client, Mono<T> publisher) {
         CircuitBreaker circuitBreaker = getCircuitBreaker(client);
         return publisher.transformDeferred(CircuitBreakerOperator.of(circuitBreaker));
     }
 
-    /**
+    */
+/**
      * synchronous (RestTemplate / Feign / gRPC / Apache Client)
-     */
+     *//*
+
     public <T> T decorateSync(AbstractClient client, Supplier<T> httpCallSupplier) {
         CircuitBreaker circuitBreaker = getCircuitBreaker(client);
 
@@ -38,3 +43,4 @@ public class CircuitBreakerManager {
         return circuitBreakerRegistry.circuitBreaker(cbName);
     }
 }
+*/

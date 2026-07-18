@@ -1,6 +1,7 @@
 package com.zhukovskiy.lib.client;
 
 import com.fasterxml.jackson.core.type.TypeReference;
+import org.asynchttpclient.RequestBuilder;
 
 import java.util.concurrent.CompletableFuture;
 
