@@ -11,4 +11,8 @@ public class InternalException extends RuntimeException {
     public InternalException(StandardError error) {
         super(error.message());
     }
+
+    public InternalException(StandardError error, String specificMessage) {
+        super(error.message() + specificMessage);
+    }
 }

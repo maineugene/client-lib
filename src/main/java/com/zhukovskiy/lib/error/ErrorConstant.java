@@ -33,7 +33,12 @@ public final class ErrorConstant {
     public static final StandardError VALIDATION_ERROR =
             new StandardError(400, "Data validation error");
 
-    // Circuit Breaker errors
+    public static final StandardError TOO_MANY_REQUESTS =
+            new StandardError(429, "Too many requests");
+
+    /**
+     * Circuit Breaker errors
+     */
     public static final StandardError CIRCUIT_BREAKER_OPEN =
             new StandardError(503, "Circuit breaker is open. Service unavailable");
 
