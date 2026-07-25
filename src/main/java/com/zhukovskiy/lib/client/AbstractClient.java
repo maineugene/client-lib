@@ -4,10 +4,8 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zhukovskiy.lib.circuitbreaker.CircuitBreaker;
 import com.zhukovskiy.lib.circuitbreaker.CircuitBreakerConfig;
-import com.zhukovskiy.lib.circuitbreaker.CircuitBreakerState;
 import com.zhukovskiy.lib.circuitbreaker.DefaultCircuitBreaker;
 import com.zhukovskiy.lib.error.ErrorConstant;
-import com.zhukovskiy.lib.exception.CircuitBreakerException;
 import com.zhukovskiy.lib.exception.ClientException;
 import com.zhukovskiy.lib.exception.InternalException;
 import org.asynchttpclient.AsyncHttpClient;
@@ -32,7 +30,7 @@ public abstract class AbstractClient implements HttpClient {
     private final AsyncHttpClient asyncHttpClient;
     protected final String serviceName;
     protected final CircuitBreaker circuitBreaker;
-    protected ObjectMapper objectMapper = new ObjectMapper();
+    protected final ObjectMapper objectMapper = new ObjectMapper();
 
     /**
      * main constructor
@@ -49,7 +47,7 @@ public abstract class AbstractClient implements HttpClient {
     }
 
     private CircuitBreaker createCircuitBreaker(CircuitBreakerConfig circuitBreakerConfig) {
-        return new DefaultCircuitBreaker(circuitBreakerConfig, serviceName);
+        return new DefaultCircuitBreaker(serviceName, circuitBreakerConfig);
     }
 
     private static AsyncHttpClientConfig defaultAsyncHttpClientConfig() {
@@ -89,11 +87,6 @@ public abstract class AbstractClient implements HttpClient {
     }
 
     private <T> CompletableFuture<T> executeWithCircuitBreaker(Supplier<CompletableFuture<T>> operation) {
-        if (circuitBreaker.getState() == CircuitBreakerState.OPEN) {
-            log.warn("Circuit breaker is open for service: {}", serviceName);
-            return CompletableFuture.failedFuture(new CircuitBreakerException(ErrorConstant.CIRCUIT_BREAKER_OPEN));
-        }
-
         return circuitBreaker.execute(operation)
                 .exceptionally(throwable -> {
                     //todo
